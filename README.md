@@ -1,4 +1,4 @@
-# 🏥 ZeeCare Medical Institute - Hospital Management System
+# 🏥 Medicine Pay Medical Institute - Hospital Management System
 
 A comprehensive Hospital Management System built with the MERN stack, providing separate interfaces for patients and administrators to manage appointments, doctors, and medical services efficiently.
 
@@ -511,7 +511,7 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 ```
 MIT License
 
-Copyright (c) 2025 ZeeCare Medical Institute
+Copyright (c) 2025 Medicine Pay Medical Institute
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -536,7 +536,7 @@ SOFTWARE.
 
 For questions, suggestions, or support:
 
-- **Email**: zeecare@hospital.com
+- **Email**: MedicinePay@hospital.com
 - **GitHub**: [@yourusername](https://github.com/yourusername)
 - **LinkedIn**: [Your LinkedIn](https://linkedin.com/in/yourprofile)
 
