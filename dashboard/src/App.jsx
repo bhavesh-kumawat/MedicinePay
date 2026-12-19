@@ -14,7 +14,7 @@ import Sidebar from "./components/Sidebar";
 import AddNewAdmin from "./components/AddNewAdmin";
 import "./App.css";
 
-const API = import.meta.env.VITE_API_URL;
+const API = "https://medicinepay.vercel.app";
 
 const App = () => {
   const { isAuthenticated, setIsAuthenticated, setAdmin } = useContext(Context);
@@ -26,8 +26,13 @@ const App = () => {
           withCredentials: true,
         });
 
-        setIsAuthenticated(true);
-        setAdmin(response.data.user);
+        if (response.data?.user) {
+          setIsAuthenticated(true);
+          setAdmin(response.data.user);
+        } else {
+          setIsAuthenticated(false);
+          setAdmin({});
+        }
       } catch (error) {
         setIsAuthenticated(false);
         setAdmin({});

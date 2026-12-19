@@ -29,18 +29,18 @@ const Dashboard = () => {
       const { data } = await axios.put(
         `https://medicinepay.vercel.app/api/v1/appointment/update/${appointmentId}`,
         { status },
-        { withCredentials: true }
+        { withCredentials: true },
       );
       setAppointments((prevAppointments) =>
         prevAppointments.map((appointment) =>
           appointment._id === appointmentId
             ? { ...appointment, status }
-            : appointment
-        )
+            : appointment,
+        ),
       );
       toast.success(data.message);
     } catch (error) {
-      toast.error(error.response.data.message);
+      toast.error(error.response?.data?.message || "Something went wrong");
     }
   };
 
@@ -58,10 +58,7 @@ const Dashboard = () => {
             <div className="content">
               <div>
                 <p>Hello ,</p>
-                <h5>
-                  {admin &&
-                    `${admin.firstName} ${admin.lastName}`}{" "}
-                </h5>
+                <h5>{admin && `${admin.firstName} ${admin.lastName}`} </h5>
               </div>
               <p>
                 Lorem ipsum dolor sit, amet consectetur adipisicing elit.
@@ -106,8 +103,8 @@ const Dashboard = () => {
                             appointment.status === "Pending"
                               ? "value-pending"
                               : appointment.status === "Accepted"
-                              ? "value-accepted"
-                              : "value-rejected"
+                                ? "value-accepted"
+                                : "value-rejected"
                           }
                           value={appointment.status}
                           onChange={(e) =>
@@ -125,14 +122,18 @@ const Dashboard = () => {
                           </option>
                         </select>
                       </td>
-                      <td>{appointment.hasVisited === true ? <GoCheckCircleFill className="green"/> : <AiFillCloseCircle className="red"/>}</td>
+                      <td>
+                        {appointment.hasVisited === true ? (
+                          <GoCheckCircleFill className="green" />
+                        ) : (
+                          <AiFillCloseCircle className="red" />
+                        )}
+                      </td>
                     </tr>
                   ))
                 : "No Appointments Found!"}
             </tbody>
           </table>
-
-          {}
         </div>
       </section>
     </>
