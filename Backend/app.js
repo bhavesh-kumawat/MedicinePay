@@ -14,10 +14,14 @@ config({ path: "./config/.env" });
 
 app.use(
   cors({
-    origin: [process.env.FRONTEND_URL, process.env.DASHBOARD_URL],
+    origin: [
+      process.env.FRONTEND_URL,
+      process.env.DASHBOARD_URL,
+      "https://medicinepay.vercel.app",
+    ].filter(Boolean),
     methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
     credentials: true, // allows cookies/auth headers
-  })
+  }),
 );
 
 app.use(cookieParser());
@@ -28,13 +32,24 @@ app.use(
   fileUpload({
     useTempFiles: true,
     tempFileDir: "/tmp/",
-  })
+  }),
 );
+
+// Har request se pehle DB connection pakka karo (serverless ke liye zaroori)
+app.use(async (req, res, next) => {
+  try {
+    await dbConnection();
+    next();
+  } catch (error) {
+    res
+      .status(500)
+      .json({ success: false, message: "Database connection failed" });
+  }
+});
+
 app.use("/api/v1/message", messageRouter);
 app.use("/api/v1/user", userRouter);
 app.use("/api/v1/appointment", appointmentRouter);
-
-dbConnection();
 
 app.use(errorMiddleware);
 export default app;
