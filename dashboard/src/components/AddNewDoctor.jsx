@@ -102,7 +102,9 @@ const AddNewDoctor = () => {
             <div>
               <img
                 src={
-                  docAvatarPreview ? `${docAvatarPreview}` : "/docHolder.jpg"
+                  docAvatarPreview
+                    ? docAvatarPreview
+                    : `${import.meta.env.BASE_URL}docHolder.jpg`
                 }
                 alt="Doctor Avatar"
               />
