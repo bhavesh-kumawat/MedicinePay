@@ -16,6 +16,12 @@
   },
   "rewrites": [
     {
+      "source": "/api/(.*)",
+      "destination": {
+        "service": "backend"
+      }
+    },
+    {
       "source": "/dashboard/(.*)",
       "destination": {
         "service": "dashboard"
