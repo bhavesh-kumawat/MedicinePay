@@ -14,12 +14,12 @@ const MessageForm = () => {
     try {
       await axios
         .post(
-          "http://localhost:4000/api/v1/message/send",
+          "https://medicinepay.vercel.app/api/v1/message/send",
           { firstName, lastName, email, phone, message },
           {
             withCredentials: true,
             headers: { "Content-Type": "application/json" },
-          }
+          },
         )
         .then((res) => {
           toast.success(res.data.message);

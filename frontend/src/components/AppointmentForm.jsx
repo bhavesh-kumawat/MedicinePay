@@ -34,8 +34,8 @@ const AppointmentForm = () => {
   useEffect(() => {
     const fetchDoctors = async () => {
       const { data } = await axios.get(
-        "http://localhost:4000/api/v1/user/doctors",
-        { withCredentials: true }
+        "https://medicinepay.vercel.app/api/v1/user/doctors",
+        { withCredentials: true },
       );
       setDoctors(data.doctors);
       console.log(data.doctors);
@@ -47,7 +47,7 @@ const AppointmentForm = () => {
     try {
       const hasVisitedBool = Boolean(hasVisited);
       const { data } = await axios.post(
-        "http://localhost:4000/api/v1/appointment/post",
+        "https://medicinepay.vercel.app/api/v1/appointment/post",
         {
           firstName,
           lastName,
@@ -66,7 +66,7 @@ const AppointmentForm = () => {
         {
           withCredentials: true,
           headers: { "Content-Type": "application/json" },
-        }
+        },
       );
       toast.success(data.message);
       setFirstName(""),
