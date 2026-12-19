@@ -45,7 +45,12 @@ const Login = () => {
   return (
     <>
       <section className="container form-component">
-        <img src="/logo.png" alt="logo" className="logo" />
+        <img
+          src="/logo.png"
+          alt="logo"
+          className="logo"
+          style={{ width: "340px", height: "180px", objectFit: "contain" }}
+        />
         <h1 className="form-title">WELCOME TO Medicine Pay</h1>
         <p>Only Admins Are Allowed To Access These Resources!</p>
         <form onSubmit={handleLogin}>

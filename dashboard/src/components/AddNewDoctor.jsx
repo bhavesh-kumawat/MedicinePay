@@ -86,7 +86,12 @@ const AddNewDoctor = () => {
   return (
     <section className="page">
       <section className="container add-doctor-form">
-        <img src="/logo.png" alt="logo" className="logo"/>
+        <img
+          src="/logo.png"
+          alt="logo"
+          className="logo"
+          style={{ width: "340px", height: "180px", objectFit: "contain" }}
+        />
         <h1 className="form-title">REGISTER A NEW DOCTOR</h1>
         <form onSubmit={handleAddNewDoctor}>
           <div className="first-wrapper">

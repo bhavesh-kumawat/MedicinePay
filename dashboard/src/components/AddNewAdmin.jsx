@@ -55,7 +55,12 @@ const AddNewAdmin = () => {
   return (
     <section className="page">
       <section className="container form-component add-admin-form">
-      <img src="/logo.png" alt="logo" className="logo"/>
+        <img
+          src="/logo.png"
+          alt="logo"
+          className="logo"
+          style={{ width: "340px", height: "180px", objectFit: "contain" }}
+        />
         <h1 className="form-title">ADD NEW ADMIN</h1>
         <form onSubmit={handleAddNewAdmin}>
           <div>
